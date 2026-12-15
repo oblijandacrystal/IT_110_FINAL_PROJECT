@@ -22,7 +22,11 @@ class ArtworkController extends Controller
         $currentPage = max(1, (int) $request->query('page', 1));
 
         $totalObjects = count($objectIDs);
-        $pageObjects = array_slice($objectIDs, ($currentPage - 1) * $perPage, $perPage);
+        $pageObjects = array_slice(
+            $objectIDs,
+            ($currentPage - 1) * $perPage,
+            $perPage
+        );
 
         $artworks = [];
 
