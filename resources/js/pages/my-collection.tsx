@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import type { Auth } from '@/types';
+import { logout } from '@/routes';
 
 interface Artwork {
     id: number;
@@ -19,6 +21,7 @@ interface Props {
 
 export default function MyCollection({ artworks }: Props) {
 
+    const { auth } = usePage<{ auth: Auth }>().props;
     const [editingId, setEditingId] = useState<number | null>(null);
     const [noteDraft, setNoteDraft] = useState('');
 
@@ -35,10 +38,49 @@ export default function MyCollection({ artworks }: Props) {
                         </Link>
 
                         <ul className="flex items-center gap-8">
-                            <li><Link href="/" className="hover:text-[#A65F4B]">Home</Link></li>
-                            <li><Link href="/explore" className="hover:text-[#A65F4B]">Explore</Link></li>
-                            <li><Link href="/my-collection" className="text-[#A65F4B]">My Collection</Link></li>
-                            <li><Link href="/login" className="hover:text-[#A65F4B]">Sign In</Link></li>
+                            <li>
+                                <Link href="/" className="hover:text-[#A65F4B]">
+                                    Home
+                                </Link>
+                            </li>
+
+                            <li>
+                                <Link href="/explore" className="hover:text-[#A65F4B]">
+                                    Explore
+                                </Link>
+                            </li>
+
+                            {auth.user ? (
+                                <>
+                                    <li>
+                                        <Link href="/my-collection" className="text-[#A65F4B]">
+                                            My Collection
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link
+                                            href={logout()}
+                                            as="button"
+                                            className="hover:text-[#A65F4B]"
+                                        >
+                                            Sign Out
+                                        </Link>
+                                    </li>
+                                </>
+                            ) : (
+                                <>
+                                    <li>
+                                        <Link href="/login" className="hover:text-[#A65F4B]">
+                                            Sign In
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/register" className="hover:text-[#A65F4B]">
+                                            Sign Up
+                                        </Link>
+                                    </li>
+                                </>
+                            )}
                         </ul>
                     </nav>
                 </header>

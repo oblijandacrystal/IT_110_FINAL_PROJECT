@@ -1,9 +1,10 @@
 
 import { Head, Link, usePage } from '@inertiajs/react';
-import { dashboard, login, register } from '@/routes';
+import { login, register, logout } from '@/routes';
+import type { Auth } from '@/types';
 
 export default function Welcome() {
-    const { auth } = usePage().props;
+    const { auth } = usePage<{ auth: Auth }>().props;
 
     return (
         <>
@@ -25,29 +26,37 @@ export default function Welcome() {
                                 <a href="/explore" className="hover:text-[#D6B779]">EXPLORE</a>
                             </li>
 
-                            <li>
-                                <Link href="/my-collection" className="hover:text-[#D6B779]">
-                                    MY COLLECTION
-                                </Link>
-                            </li>
-                            
-                            <li>
-                                {auth.user ? (
-                                    <Link href={dashboard()} className="border border-[#D6B779] px-5 py-2 hover:bg-[#D6B779] hover:text-[#211811]">
-                                        DASHBOARD
-                                    </Link>
-                                ) : (
-                                    <Link href={login()} className="hover:text-[#D6B779]">
-                                        SIGN IN
-                                    </Link>
-                                )}
-                            </li>
-                            {!auth.user && (
-                                <li>
-                                    <Link href={register()} className="border border-[#D6B779] px-5 py-2 hover:bg-[#D6B779] hover:text-[#211811]">
-                                        JOIN US
-                                    </Link>
-                                </li>
+                            {auth.user ? (
+                                <>
+                                    <li>
+                                        <Link href="/my-collection" className="hover:text-[#D6B779]">
+                                            MY COLLECTION
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link
+                                            href={logout()}
+                                            method="post"
+                                            as="button"
+                                            className="border border-[#D6B779] px-5 py-2 hover:bg-[#D6B779] hover:text-[#211811]"
+                                        >
+                                            SIGN OUT
+                                        </Link>
+                                    </li>
+                                </>
+                            ) : (
+                                <>
+                                    <li>
+                                        <Link href={login()} className="hover:text-[#D6B779]">
+                                            SIGN IN
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link href={register()} className="border border-[#D6B779] px-5 py-2 hover:bg-[#D6B779] hover:text-[#211811]">
+                                            JOIN US
+                                        </Link>
+                                    </li>
+                                </>
                             )}
                         </ul>
                     </nav>
@@ -81,7 +90,7 @@ export default function Welcome() {
                         </p>
 
                         <a
-                            href="#explore"
+                            href="/explore"
                             className="mt-10 inline-block border border-[#D6B779] bg-[#8A633B]/70 px-8 py-4 text-sm tracking-[0.2em] transition hover:bg-[#D6B779] hover:text-[#211811]"
                         >
                             EXPLORE THE COLLECTION
