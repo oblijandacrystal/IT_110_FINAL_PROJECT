@@ -59,7 +59,7 @@ class ArtworkController extends Controller
             }
         }
 
-        return Inertia::render('artworks', [
+        return Inertia::render('explore', [
             'artworks' => $artworks,
             'pagination' => [
                 'current_page' => $currentPage,

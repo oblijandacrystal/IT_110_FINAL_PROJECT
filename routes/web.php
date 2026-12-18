@@ -11,7 +11,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });
 
-Route::get('/artworks', [ArtworkController::class, 'index'])
+Route::get('/explore', [ArtworkController::class, 'index'])
     ->name('artworks.index');
 
 Route::middleware(['auth'])->group(function () {

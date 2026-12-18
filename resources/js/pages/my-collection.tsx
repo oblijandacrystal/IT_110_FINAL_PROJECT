@@ -1,33 +1,26 @@
+import { useState } from 'react';
+import { Head, Link, router } from '@inertiajs/react';
 
-import { Head, Link } from '@inertiajs/react';
+interface Artwork {
+    id: number;
+    objectID: number;
+    title: string;
+    artistDisplayName: string;
+    objectDate: string;
+    primaryImageSmall: string;
+    objectURL: string;
+    note: string | null;
+}
 
-export default function MyCollection() {
-    const artworks = [
-        {
-            id: 1,
-            title: 'The Starry Night',
-            artist: 'Vincent van Gogh',
-            year: '1889',
-            image: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/The_Starry_Night.JPG',
-            note: 'I love the movement and colors in this painting.',
-        },
-        {
-            id: 2,
-            title: 'Mona Lisa',
-            artist: 'Leonardo da Vinci',
-            year: '1503',
-            image: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
-            note: 'A remarkable example of Renaissance portraiture.',
-        },
-        {
-            id: 3,
-            title: 'The Great Wave off Kanagawa',
-            artist: 'Katsushika Hokusai',
-            year: '1831',
-            image: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Tsunami_by_hokusai_19th_century.jpg',
-            note: 'The composition and contrast make this artwork memorable.',
-        },
-    ];
+interface Props {
+    artworks: Artwork[];
+}
+
+
+export default function MyCollection({ artworks }: Props) {
+
+    const [editingId, setEditingId] = useState<number | null>(null);
+    const [noteDraft, setNoteDraft] = useState('');
 
     return (
         <>
@@ -71,24 +64,34 @@ export default function MyCollection() {
                                     <li key={artwork.id} className="overflow-hidden border border-[#C39A5B] bg-[#FFFCF6]">
                                         <figure>
                                             <img
-                                                src={artwork.image}
+                                                src={artwork.primaryImageSmall}
                                                 alt={artwork.title}
                                                 className="h-64 w-full object-cover"
                                             />
                                             <figcaption className="p-6">
-                                                <p className="text-sm text-[#A65F4B]">{artwork.year}</p>
+                                                <p className="text-sm text-[#A65F4B]">{artwork.objectDate}</p>
 
                                                 <h2 className="mt-2 text-2xl font-serif text-[#542C35]">
                                                     {artwork.title}
                                                 </h2>
 
-                                                <p className="mt-1 text-[#655B50]">{artwork.artist}</p>
+                                                <p className="mt-1 text-[#655B50]">{artwork.artistDisplayName}</p>
 
                                                 <section className="mt-5 border-t border-[#D9C8A9] pt-4">
                                                     <h3 className="font-serif text-lg">My Notes</h3>
-                                                    <p className="mt-2 text-sm leading-6 text-[#655B50]">
-                                                        {artwork.note}
-                                                    </p>
+                                                    {editingId === artwork.id ? (
+                                                        <textarea
+                                                            value={noteDraft}
+                                                            onChange={(e) => setNoteDraft(e.target.value)}
+                                                            placeholder="Write your thoughts about this artwork..."
+                                                            className="mt-2 w-full border border-[#C39A5B] bg-[#F7F3EA] p-3 text-sm"
+                                                            rows={4}
+                                                        />
+                                                    ) : (
+                                                        <p className="mt-2 text-sm leading-6 text-[#655B50]">
+                                                            {artwork.note || 'No notes yet.'}
+                                                        </p>
+                                                    )}
                                                 </section>
 
                                                 <nav aria-label={`Actions for ${artwork.title}`} className="mt-6 flex gap-4">
@@ -99,11 +102,55 @@ export default function MyCollection() {
                                                         View Artwork
                                                     </Link>
 
-                                                    <button type="button" className="text-sm text-[#A65F4B] underline">
-                                                        Edit Note
-                                                    </button>
+                                                    {editingId === artwork.id ? (
+                                                        <>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => {
+                                                                    router.put(`/my-collection/${artwork.id}`, {
+                                                                        note: noteDraft,
+                                                                    }, {
+                                                                        preserveScroll: true,
+                                                                        onSuccess: () => setEditingId(null),
+                                                                    });
+                                                                }}
+                                                                className="text-sm text-[#542C35] underline"
+                                                            >
+                                                                Save Note
+                                                            </button>
 
-                                                    <button type="button" className="text-sm text-[#A65F4B] underline">
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setEditingId(null)}
+                                                                className="text-sm text-[#A65F4B] underline"
+                                                            >
+                                                                Cancel
+                                                            </button>
+                                                        </>
+                                                    ) : (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setEditingId(artwork.id);
+                                                                setNoteDraft(artwork.note ?? '');
+                                                            }}
+                                                            className="text-sm text-[#A65F4B] underline"
+                                                        >
+                                                            Edit Note
+                                                        </button>
+                                                    )}
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            if (window.confirm('Are you sure you want to remove this artwork?')) {
+                                                                router.delete(`/my-collection/${artwork.id}`, {
+                                                                    preserveScroll: true,
+                                                                });
+                                                            }
+                                                        }}
+                                                        className="text-sm text-[#A65F4B] underline"
+                                                    >
                                                         Remove
                                                     </button>
                                                 </nav>

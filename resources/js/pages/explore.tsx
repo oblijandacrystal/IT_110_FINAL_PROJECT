@@ -269,6 +269,17 @@ export default function Explore({ artworks, pagination }: Props) {
                                     >
                                         View at The Met →
                                     </a>
+                                    <button
+                                        type="button"
+                                        onClick={() => router.post('/my-collection', {
+                                            object_id: artwork.objectID,
+                                        }, {
+                                            preserveScroll: true,
+                                        })}
+                                        className="mt-4 block bg-[#542C35] px-5 py-2 text-sm text-[#FFFCF6] hover:bg-[#A65F4B]"
+                                    >
+                                        + Save to My Collection
+                                    </button>
                                 </section>
                             </article>
                         ))}
