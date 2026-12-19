@@ -16,10 +16,10 @@ type Props = {
 export default function Register({ passwordRules }: Props) {
     return (
         <>
-            <Head title="Create Account | Art Through Time" />
+            <Head title="Create Account | Fragments of Time" />
 
-            <main className="grid min-h-screen w-full grid-cols-1 bg-[#211811] lg:grid-cols-[45%_55%]">
-                {/* LEFT PANEL - ARTWORK */}
+            <main className="grid min-h-screen w-full grid-cols-1 bg-[#211811] lg:grid-cols-[40%_60%]">
+                {/* LEFT PANEL:ARTWORK*/}
                 <section
                     className="relative hidden min-h-screen bg-cover bg-center lg:flex"
                     style={{
@@ -27,13 +27,13 @@ export default function Register({ passwordRules }: Props) {
                             "linear-gradient(to top, rgba(25,17,12,0.95), rgba(25,17,12,0.15)), url('/MonaLisa.jpg')",
                     }}
                 >
-                    <header className="absolute bottom-0 left-0 w-full p-12 xl:p-16">
+                    <header className="absolute inset-0 flex flex-col justify-center p-12 xl:p-16">
                         <p className="mb-5 text-sm tracking-[0.4em] text-[#D6B779]">
                             THE BEAUTY OF ART THROUGH AGES
                         </p>
 
                         <h1 className="font-serif text-6xl leading-tight text-[#F2E8D5] xl:text-7xl">
-                            Art Through
+                            Fragments of
                             <br />
                             Time
                         </h1>
@@ -49,12 +49,12 @@ export default function Register({ passwordRules }: Props) {
                     </header>
                 </section>
 
-                {/* RIGHT PANEL - REGISTRATION */}
-                <section className="flex min-h-screen w-full items-center justify-center bg-[#211811] px-8 py-12 sm:px-14 lg:px-16 xl:px-24">
-                    <article className="w-full max-w-xl">
+                {/*RGHT PANEL: REGISTRATION*/}
+                <section className="flex min-h-screen min-w-0 w-full items-center justify-center bg-[#211811] px-6 py-12 sm:px-10 lg:px-12 xl:px-16">
+                    <article className="w-full max-w-lg">
                         <header className="mb-10">
                             <p className="mb-4 text-xs tracking-[0.35em] text-[#D6B779] lg:hidden">
-                                ART THROUGH TIME
+                                FRAGMENTS OF TIME
                             </p>
 
                             <p className="mb-3 text-sm tracking-[0.25em] text-[#D6B779]">

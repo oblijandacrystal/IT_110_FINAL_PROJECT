@@ -1,18 +1,20 @@
 <?php
 
 use App\Http\Controllers\ArtworkController;
-use Illuminate\Support\Facades\Route;
-use App\Services\MetMuseumService;
 use App\Http\Controllers\SavedArtworkController;
+use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', [ArtworkController::class, 'home'])->name('home');
+
+Route::get('/explore', [ArtworkController::class, 'index'])
+    ->name('artworks.index');
+
+Route::inertia('/artwork-details', 'artwork-details')
+    ->name('artwork.details');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });
-
-Route::get('/explore', [ArtworkController::class, 'index'])
-    ->name('artworks.index');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/my-collection', [SavedArtworkController::class, 'index'])

@@ -14,12 +14,19 @@ void createInertiaApp({
         switch (true) {
             case name === 'welcome':
                 return null;
+
+            case name === 'auth/login':
+                return null;
+
+            case name === 'auth/register':
+                return null;
+
             case name.startsWith('auth/'):
                 return AuthLayout;
-            case name === 'auth/register':
-                return null;    
+
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
+
             default:
                 return AppLayout;
         }

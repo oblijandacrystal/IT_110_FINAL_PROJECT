@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import type { Auth } from '@/types';
 import { logout } from '@/routes';
@@ -26,61 +27,77 @@ interface Props {
 }
 
 export default function Explore({ artworks, pagination }: Props) {
+    const { auth, flash } = usePage<{
+        auth: Auth;
+        flash: {
+            success?: string | null;
+        };
+    }>().props;
 
-    const { auth } = usePage<{ auth: Auth }>().props;
+    const [savedArtworks, setSavedArtworks] = useState<number[]>([]);
 
     return (
         <>
             <Head title="Explore | Fragments of Time" />
 
-            <main className="min-h-screen bg-[#F7F3EA] text-[#292522]">
+            <main className="min-h-screen bg-[#E9DDC8] text-[#302219]">
 
-                {/* Navigation */}
-                <header className="border-b border-[#C39A5B]/30 bg-[#FFFCF6]">
-                    <nav className="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
-                        <Link href="/" className="font-serif text-2xl font-bold tracking-wide text-[#542C35]">
-                            Fragments of Time
+                {/* Navigation*/}
+                <header className="sticky top-0 z-20 border-b border-[#D6B779]/30 bg-[#211811]/95 shadow-lg backdrop-blur-sm">
+                    <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
+                        <Link
+                            href="/"
+                            className="font-serif text-xl tracking-widest text-[#D6B779] transition-colors hover:text-[#F2E8D5]"
+                        >
+                            FRAGMENTS OF TIME
                         </Link>
 
-                        <ul className="flex items-center gap-8 text-sm">
+                        <ul className="flex items-center gap-6 text-xs tracking-wider text-[#F2E8D5]">
                             <li>
-                                <Link href="/" className="hover:text-[#A65F4B]">
-                                    Home
+                                <Link href="/" className="transition-colors hover:text-[#D6B779]">
+                                    HOME
                                 </Link>
                             </li>
+
                             <li>
-                                <Link href="/explore" className="border-b-2 border-[#A65F4B] pb-1 text-[#542C35]">
-                                    Explore
+                                <Link href="/explore" className="border-b border-[#D6B779] pb-2 text-[#D6B779]">
+                                    EXPLORE
                                 </Link>
                             </li>
 
                             {auth.user ? (
                                 <>
                                     <li>
-                                        <Link href="/my-collection" className="hover:text-[#A65F4B]">
-                                            My Collection
+                                        <Link href="/my-collection" className="transition-colors hover:text-[#D6B779]">
+                                            MY COLLECTION
                                         </Link>
                                     </li>
+
                                     <li>
                                         <Link
                                             href={logout()}
+                                            method="post"
                                             as="button"
-                                            className="hover:text-[#A65F4B]"
+                                            className="border border-[#D6B779] px-4 py-2 transition-all duration-300 hover:bg-[#D6B779] hover:text-[#211811]"
                                         >
-                                            Sign Out
+                                            SIGN OUT
                                         </Link>
                                     </li>
                                 </>
                             ) : (
                                 <>
                                     <li>
-                                        <Link href="/login" className="hover:text-[#A65F4B]">
-                                            Sign In
+                                        <Link href="/login" className="transition-colors hover:text-[#D6B779]">
+                                            SIGN IN
                                         </Link>
                                     </li>
+
                                     <li>
-                                        <Link href="/register" className="hover:text-[#A65F4B]">
-                                            Sign Up
+                                        <Link
+                                            href="/register"
+                                            className="border border-[#D6B779] px-4 py-2 transition-all duration-300 hover:bg-[#D6B779] hover:text-[#211811]"
+                                        >
+                                            JOIN US
                                         </Link>
                                     </li>
                                 </>
@@ -89,262 +106,218 @@ export default function Explore({ artworks, pagination }: Props) {
                     </nav>
                 </header>
 
-                {/* Chapter Heading */}
-                <section className="mx-auto max-w-7xl px-8 py-16">
-                    <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#A65F4B]">
-                        Chapter 01
+                {/* Exhibition Intro*/}
+                <section className="relative overflow-hidden bg-[#211811] px-8 py-24 text-center text-[#F2E8D5] md:py-32">
+                    <p className="text-xs tracking-[0.5em] text-[#D6B779]">
+                        THE MUSEUM COLLECTION
                     </p>
 
-                    <h1 className="font-serif text-5xl text-[#542C35] md:text-6xl">
-                        The Renaissance
+                    <h1 className="mx-auto mt-6 max-w-4xl font-serif text-5xl leading-tight md:text-7xl">
+                        An Exhibition
+                        <br />
+                        <span className="italic text-[#D6B779]">
+                            Through Time
+                        </span>
                     </h1>
 
-                    <p className="mt-4 text-lg text-[#655343]">
-                        1400 – 1600
+                    <p className="mx-auto mt-8 max-w-2xl text-sm leading-8 text-[#D8C9B2] md:text-base">
+                        Step into a world of artistic expression.
+                        Discover remarkable paintings, the artists behind them,
+                        and the stories preserved throughout history.
                     </p>
 
-                    <p className="mt-6 max-w-3xl leading-8 text-[#655343]">
-                        A period of renewed interest in classical art, knowledge,
-                        and human expression. Renaissance artists explored
-                        perspective, proportion, and the beauty of the human form,
-                        creating works that continue to inspire generations.
+                    <p className="mt-12 text-xs tracking-[0.3em] text-[#A98A5B]">
+                        DISCOVER · ADMIRE · PRESERVE
                     </p>
+
+                    <span className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full border border-[#D6B779]/10" />
+                    <span className="absolute -right-16 -top-24 h-64 w-64 rounded-full border border-[#D6B779]/10" />
                 </section>
 
-                {/* Chapter Navigation */}
-                <nav className="mx-auto max-w-7xl px-8">
-                    <ul className="flex flex-wrap gap-4 border-b border-[#C39A5B]/40 pb-5 font-serif text-lg">
-                        <li>
-                            <a href="#renaissance" className="border-b-2 border-[#542C35] pb-5 text-[#542C35]">
-                                Renaissance
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#baroque" className="text-[#897B69] hover:text-[#542C35]">
-                                Baroque & Romanticism
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#modern" className="text-[#897B69] hover:text-[#542C35]">
-                                Modern & Contemporary
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+                {/* Gllery*/}
+                <section className="mx-auto max-w-7xl px-8 py-20 md:px-12">
 
-                {/* Artwork Collection */}
-                <section id="renaissance" className="mx-auto max-w-7xl px-8 py-12">
-                    <header className="mb-8 flex items-center justify-between">
-                        <section>
-                            <h2 className="font-serif text-3xl text-[#542C35]">
-                                Featured Artworks
-                            </h2>
-                            <p className="mt-2 text-sm text-[#897B69]">
-                                Discover the masterpieces of the Renaissance.
-                            </p>
-                        </section>
-
-                        <p className="text-sm text-[#897B69]">
-                            Chapter 01
+                    <header className="mb-12 border-b border-[#A98A5B]/40 pb-8">
+                        <p className="text-xs tracking-[0.35em] text-[#89643E]">
+                            THE ART COLLECTION
                         </p>
-                    </header>
 
-                    <section className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-
-                        {/* Artwork 1 */}
-                        <article className="overflow-hidden border border-[#C39A5B]/30 bg-[#FFFCF6]">
-                            <img
-                                src="https://images.metmuseum.org/CRDImages/ep/original/DT1567.jpg"
-                                alt="Renaissance artwork"
-                                className="h-72 w-full object-cover"
-                            />
-
-                            <section className="p-5">
-                                <p className="text-xs uppercase tracking-widest text-[#A65F4B]">
-                                    Leonardo da Vinci
-                                </p>
-                                <h3 className="mt-2 font-serif text-xl text-[#542C35]">
-                                    Mona Lisa
-                                </h3>
-                                <p className="mt-2 text-sm text-[#897B69]">
-                                    c. 1503–1519
-                                </p>
-                                <a href="#" className="mt-5 inline-block text-sm text-[#A65F4B] hover:underline">
-                                    View Artwork →
-                                </a>
-                            </section>
-                        </article>
-
-                        {/* Artwork 2 */}
-                        <article className="overflow-hidden border border-[#C39A5B]/30 bg-[#FFFCF6]">
-                            <img
-                                src="https://images.metmuseum.org/CRDImages/ep/original/DP-14901-001.jpg"
-                                alt="The Birth of Venus"
-                                className="h-72 w-full object-cover"
-                            />
-
-                            <section className="p-5">
-                                <p className="text-xs uppercase tracking-widest text-[#A65F4B]">
-                                    Sandro Botticelli
-                                </p>
-                                <h3 className="mt-2 font-serif text-xl text-[#542C35]">
-                                    The Birth of Venus
-                                </h3>
-                                <p className="mt-2 text-sm text-[#897B69]">
-                                    c. 1484–1486
-                                </p>
-                                <a href="#" className="mt-5 inline-block text-sm text-[#A65F4B] hover:underline">
-                                    View Artwork →
-                                </a>
-                            </section>
-                        </article>
-
-                        {/* Artwork 3 */}
-                        <article className="overflow-hidden border border-[#C39A5B]/30 bg-[#FFFCF6]">
-                            <img
-                                src="https://images.metmuseum.org/CRDImages/ep/original/DP-14901-001.jpg"
-                                alt="Renaissance painting"
-                                className="h-72 w-full object-cover"
-                            />
-
-                            <section className="p-5">
-                                <p className="text-xs uppercase tracking-widest text-[#A65F4B]">
-                                    Renaissance Artist
-                                </p>
-                                <h3 className="mt-2 font-serif text-xl text-[#542C35]">
-                                    Renaissance Masterpiece
-                                </h3>
-                                <p className="mt-2 text-sm text-[#897B69]">
-                                    15th Century
-                                </p>
-                                <a href="#" className="mt-5 inline-block text-sm text-[#A65F4B] hover:underline">
-                                    View Artwork →
-                                </a>
-                            </section>
-                        </article>
-
-                    </section>
-                </section>
-
-                {/* Other Chapters */}
-                <section id="baroque" className="mx-auto max-w-7xl px-8 py-10">
-                    <h2 className="font-serif text-2xl text-[#542C35]">
-                        Chapter 02 — Baroque and Romanticism
-                    </h2>
-                    <p className="mt-3 text-[#655343]">
-                        1600 – 1850
-                    </p>
-                </section>
-
-                <section id="modern" className="mx-auto max-w-7xl px-8 py-10">
-                    <h2 className="font-serif text-2xl text-[#542C35]">
-                        Chapter 03 — Modern and Contemporary Art
-                    </h2>
-                    <p className="mt-3 text-[#655343]">
-                        1860 – Present
-                    </p>
-                </section>
-
-
-                {/* Complete Artwork Collection */}
-                <section className="mx-auto max-w-7xl px-8 py-16">
-                    <header className="mb-10">
-                        <p className="mb-3 text-sm uppercase tracking-[0.3em] text-[#A65F4B]">
-                            The Collection
-                        </p>
-                        <h2 className="font-serif text-4xl text-[#542C35]">
-                            Explore All Artworks
+                        <h2 className="mt-4 font-serif text-4xl text-[#302219] md:text-5xl">
+                            Discover the Masterpieces
                         </h2>
-                        <p className="mt-3 text-[#655343]">
-                            Discover paintings from the Metropolitan Museum of Art collection.
+
+                        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#655343]">
+                            A selection of paintings from the Metropolitan Museum
+                            of Art. Each piece offers a glimpse into a different
+                            moment in artistic history.
                         </p>
                     </header>
 
-                    <section className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                    {/*message if success*/}
+                    {flash.success && (
+                        <p
+                            role="status"
+                            aria-live="polite"
+                            className="mb-8 border border-[#7D8964] bg-[#E2E7D7] px-5 py-4 text-sm text-[#43513A]"
+                        >
+                            ✓ {flash.success}
+                        </p>
+                    )}
+
+                    {/*Artwork Cards */}
+                    <section aria-label="Artwork gallery" className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
                         {artworks.map((artwork) => (
                             <article
                                 key={artwork.objectID}
-                                className="overflow-hidden border border-[#C39A5B]/30 bg-[#FFFCF6]"
+                                className="group flex h-full flex-col overflow-hidden border border-[#A98A5B]/50 bg-[#302219] shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D6B779] hover:shadow-2xl"
                             >
-                                <img
-                                    src={artwork.primaryImageSmall}
-                                    alt={artwork.title}
-                                    loading="lazy"
-                                    className="h-72 w-full object-cover"
-                                />
+                                <figure className="relative overflow-hidden bg-[#211811]">
+                                    <img
+                                        src={artwork.primaryImageSmall}
+                                        alt={artwork.title}
+                                        loading="lazy"
+                                        className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                    />
 
-                                <section className="p-5">
-                                    <h3 className="font-serif text-xl text-[#542C35]">
+                                    <figcaption className="absolute bottom-0 left-0 bg-[#211811]/85 px-4 py-2 text-xs tracking-widest text-[#D6B779]">
+                                        MUSEUM COLLECTION
+                                    </figcaption>
+                                </figure>
+
+                                <section className="flex flex-1 flex-col p-6">
+
+                                    <p className="text-xs tracking-widest text-[#A98A5B]">
+                                        {artwork.objectDate || 'DATE UNAVAILABLE'}
+                                    </p>
+
+                                    <h3 className="mt-3 font-serif text-2xl leading-snug text-[#D6B779]">
                                         {artwork.title}
                                     </h3>
-                                    <p className="mt-2 text-sm text-[#A65F4B]">
+
+                                    <p className="mt-3 text-sm text-[#E6D9C4]">
                                         {artwork.artistDisplayName || 'Unknown Artist'}
                                     </p>
-                                    <p className="mt-2 text-sm text-[#897B69]">
-                                        {artwork.objectDate}
+
+                                    <p className="mt-2 text-xs leading-6 text-[#BDA98B]">
+                                        {artwork.medium || 'Medium unavailable'}
                                     </p>
-                                    <p className="mt-2 text-sm text-[#897B69]">
-                                        {artwork.medium}
-                                    </p>
+
                                     <a
                                         href={artwork.objectURL}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="mt-5 inline-block text-sm text-[#A65F4B] hover:underline"
+                                        className="mt-6 inline-block text-sm text-[#D6B779] transition-colors hover:text-[#F2E8D5] hover:underline"
                                     >
-                                        View at The Met →
+                                        Discover Artwork ↗
                                     </a>
+
                                     <button
                                         type="button"
-                                        onClick={() => router.post('/my-collection', {
-                                            object_id: artwork.objectID,
-                                        }, {
-                                            preserveScroll: true,
-                                        })}
-                                        className="mt-4 block bg-[#542C35] px-5 py-2 text-sm text-[#FFFCF6] hover:bg-[#A65F4B]"
+                                        disabled={savedArtworks.includes(artwork.objectID)}
+                                        onClick={() => {
+                                            router.post(
+                                                '/my-collection',
+                                                {
+                                                    object_id: artwork.objectID,
+                                                },
+                                                {
+                                                    preserveScroll: true,
+                                                    onSuccess: () => {
+                                                        setSavedArtworks((previous) =>
+                                                            previous.includes(artwork.objectID)
+                                                                ? previous
+                                                                : [...previous, artwork.objectID]
+                                                        );
+                                                    },
+                                                }
+                                            );
+                                        }}
+                                        className={`mt-auto mt-6 w-full border px-5 py-4 text-xs tracking-widest transition-all duration-300 ${
+                                            savedArtworks.includes(artwork.objectID)
+                                                ? 'cursor-not-allowed border-[#A98A5B] bg-[#E9DDC8] text-[#302219]'
+                                                : 'border-[#D6B779] bg-[#D6B779] text-[#211811] hover:-translate-y-1 hover:bg-[#F2E8D5] hover:shadow-lg active:scale-95'
+                                        }`}
                                     >
-                                        + Save to My Collection
+                                        {savedArtworks.includes(artwork.objectID)
+                                            ? '✓ SAVED TO YOUR COLLECTION'
+                                            : '+ SAVE TO MY COLLECTION'}
                                     </button>
                                 </section>
                             </article>
                         ))}
+
+                        {artworks.length === 0 && (
+                            <article className="col-span-full border border-[#A98A5B]/40 bg-[#302219] px-8 py-16 text-center">
+                                <h3 className="font-serif text-3xl text-[#D6B779]">
+                                    The Gallery Awaits
+                                </h3>
+
+                                <p className="mt-4 text-sm text-[#D8C9B2]">
+                                    No artworks are available at the moment. Please try again later.
+                                </p>
+                            </article>
+                        )}
                     </section>
 
-                    <nav aria-label="Artwork pages" className="mt-12 flex items-center justify-center gap-6">
+                    {/* Pagination*/}
+                    <nav
+                        aria-label="Artwork pages"
+                        className="mt-16 flex items-center justify-center gap-6"
+                    >
                         <button
-                            onClick={() => router.get('/explore', { page: pagination.current_page - 1 }, {
-                                preserveState: true,
-                                preserveScroll: true,
-                            })}
+                            type="button"
+                            onClick={() =>
+                                router.get(
+                                    '/explore',
+                                    { page: pagination.current_page - 1 },
+                                    {
+                                        preserveState: true,
+                                        preserveScroll: true,
+                                    }
+                                )
+                            }
                             disabled={pagination.current_page <= 1}
-                            className="border border-[#C39A5B] px-5 py-2 text-[#542C35] disabled:opacity-40"
+                            className="border border-[#89643E] px-6 py-3 text-xs tracking-widest text-[#302219] transition-all duration-300 hover:bg-[#211811] hover:text-[#D6B779] disabled:cursor-not-allowed disabled:opacity-40"
                         >
-                            Previous
+                            ← PREVIOUS
                         </button>
 
-                        <span className="text-sm text-[#655343]">
-                            Page {pagination.current_page}
+                        <span className="text-sm tracking-widest text-[#655343]">
+                            PAGE {pagination.current_page}
                         </span>
 
                         <button
-                            onClick={() => router.get('/explore', { page: pagination.current_page + 1 }, {
-                                preserveState: true,
-                                preserveScroll: true,
-                            })}
+                            type="button"
+                            onClick={() =>
+                                router.get(
+                                    '/explore',
+                                    { page: pagination.current_page + 1 },
+                                    {
+                                        preserveState: true,
+                                        preserveScroll: true,
+                                    }
+                                )
+                            }
                             disabled={!pagination.has_more}
-                            className="border border-[#C39A5B] px-5 py-2 text-[#542C35] disabled:opacity-40"
+                            className="border border-[#89643E] px-6 py-3 text-xs tracking-widest text-[#302219] transition-all duration-300 hover:bg-[#211811] hover:text-[#D6B779] disabled:cursor-not-allowed disabled:opacity-40"
                         >
-                            Next
+                            NEXT →
                         </button>
                     </nav>
                 </section>
 
+                {/* Footer ngani */}
+                <footer className="border-t border-[#A98A5B]/30 bg-[#17110D] px-8 py-10 text-center text-[#BDA98B]">
+                    <p className="font-serif text-xl tracking-widest text-[#D6B779]">
+                        FRAGMENTS OF TIME
+                    </p>
 
-                {/* Footer */}
-                <footer className="mt-16 bg-[#292522] px-8 py-8 text-center text-[#F7F3EA]">
-                    <p className="font-serif text-xl">Fragments of Time</p>
-                    <p className="mt-2 text-sm text-[#C39A5B]">
-                        Exploring the stories behind art through the ages.
+                    <p className="mt-3 text-sm">
+                        Discover the stories behind every masterpiece.
+                    </p>
+
+                    <p className="mt-5 text-xs tracking-widest text-[#89643E]">
+                        AN ARTISTIC JOURNEY THROUGH THE AGES
                     </p>
                 </footer>
 

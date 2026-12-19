@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import type { Auth } from '@/types';
@@ -18,10 +19,9 @@ interface Props {
     artworks: Artwork[];
 }
 
-
 export default function MyCollection({ artworks }: Props) {
-
     const { auth } = usePage<{ auth: Auth }>().props;
+
     const [editingId, setEditingId] = useState<number | null>(null);
     const [noteDraft, setNoteDraft] = useState('');
 
@@ -29,54 +29,63 @@ export default function MyCollection({ artworks }: Props) {
         <>
             <Head title="My Collection | Fragments of Time" />
 
-            <main className="min-h-screen bg-[#F7F3EA] text-[#292522]">
+            <main className="min-h-screen bg-[#E9DDC8] text-[#302219]">
 
-                <header className="border-b border-[#C39A5B] px-8 py-5">
-                    <nav aria-label="Main navigation" className="flex items-center justify-between">
-                        <Link href="/" className="text-2xl font-serif font-bold text-[#542C35]">
-                            Fragments of Time
+                <header className="sticky top-0 z-20 border-b border-[#D6B779]/30 bg-[#211811]/95 shadow-lg backdrop-blur-sm">
+                    <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between px-8 py-5">
+                        <Link
+                            href="/"
+                            className="font-serif text-xl tracking-widest text-[#D6B779] transition-colors hover:text-[#F2E8D5]"
+                        >
+                            FRAGMENTS OF TIME
                         </Link>
 
-                        <ul className="flex items-center gap-8">
+                        <ul className="flex items-center gap-6 text-xs tracking-wider text-[#F2E8D5]">
                             <li>
-                                <Link href="/" className="hover:text-[#A65F4B]">
-                                    Home
+                                <Link href="/" className="transition-colors hover:text-[#D6B779]">
+                                    HOME
                                 </Link>
                             </li>
 
                             <li>
-                                <Link href="/explore" className="hover:text-[#A65F4B]">
-                                    Explore
+                                <Link href="/explore" className="transition-colors hover:text-[#D6B779]">
+                                    EXPLORE
                                 </Link>
                             </li>
 
                             {auth.user ? (
                                 <>
                                     <li>
-                                        <Link href="/my-collection" className="text-[#A65F4B]">
-                                            My Collection
+                                        <Link href="/my-collection" className="border-b border-[#D6B779] pb-2 text-[#D6B779]">
+                                            MY COLLECTION
                                         </Link>
                                     </li>
+
                                     <li>
                                         <Link
                                             href={logout()}
+                                            method="post"
                                             as="button"
-                                            className="hover:text-[#A65F4B]"
+                                            className="border border-[#D6B779] px-4 py-2 transition-all duration-300 hover:bg-[#D6B779] hover:text-[#211811]"
                                         >
-                                            Sign Out
+                                            SIGN OUT
                                         </Link>
                                     </li>
                                 </>
                             ) : (
                                 <>
                                     <li>
-                                        <Link href="/login" className="hover:text-[#A65F4B]">
-                                            Sign In
+                                        <Link href="/login" className="transition-colors hover:text-[#D6B779]">
+                                            SIGN IN
                                         </Link>
                                     </li>
+
                                     <li>
-                                        <Link href="/register" className="hover:text-[#A65F4B]">
-                                            Sign Up
+                                        <Link
+                                            href="/register"
+                                            className="border border-[#D6B779] px-4 py-2 transition-all duration-300 hover:bg-[#D6B779] hover:text-[#211811]"
+                                        >
+                                            JOIN US
                                         </Link>
                                     </li>
                                 </>
@@ -85,88 +94,172 @@ export default function MyCollection({ artworks }: Props) {
                     </nav>
                 </header>
 
-                <section className="mx-auto max-w-6xl px-8 py-16">
-                    <p className="text-sm uppercase tracking-[0.3em] text-[#A65F4B]">
-                        Your Personal Gallery
+                <section className="relative overflow-hidden bg-[#211811] px-8 py-24 text-center text-[#F2E8D5] md:py-28">
+                    <p className="text-xs tracking-[0.5em] text-[#D6B779]">
+                        YOUR PERSONAL ARCHIVE
                     </p>
 
-                    <h1 className="mt-3 text-5xl font-serif text-[#542C35]">
-                        My Collection
+                    <h1 className="mt-6 font-serif text-5xl leading-tight md:text-7xl">
+                        A Place to
+                        <br />
+                        <span className="italic text-[#D6B779]">
+                            Remember Art
+                        </span>
                     </h1>
 
-                    <p className="mt-5 max-w-2xl leading-8 text-[#655B50]">
+                    <p className="mx-auto mt-8 max-w-2xl text-sm leading-8 text-[#D8C9B2] md:text-base">
                         A personal space for the artworks that inspire you.
-                        Keep your favorite pieces and the thoughts you associate with them.
+                        Preserve your favorite masterpieces, write down your
+                        thoughts, and create a collection of your own.
                     </p>
 
-                    <section aria-label="Saved artworks" className="mt-12">
+                    <p className="mt-12 text-xs tracking-[0.3em] text-[#A98A5B]">
+                        COLLECT · REFLECT · REMEMBER
+                    </p>
+
+                    <span className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full border border-[#D6B779]/10" />
+                    <span className="absolute -right-16 -top-24 h-64 w-64 rounded-full border border-[#D6B779]/10" />
+                </section>
+
+                {/*Asa gi save/ personal collection*/}
+                <section className="mx-auto max-w-7xl px-8 py-20 md:px-12">
+
+                    <header className="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-[#A98A5B]/40 pb-8">
+                        <section>
+                            <p className="text-xs tracking-[0.35em] text-[#89643E]">
+                                YOUR PRESERVED MASTERPIECES
+                            </p>
+
+                            <h2 className="mt-4 font-serif text-4xl text-[#302219] md:text-5xl">
+                                My Collection
+                            </h2>
+
+                            <p className="mt-4 max-w-xl text-sm leading-7 text-[#655343]">
+                                Every artwork tells a story. Keep the pieces
+                                that inspire you and the memories you associate
+                                with each one.
+                            </p>
+                        </section>
+
+                        <section className="border border-[#A98A5B]/50 bg-[#F2E8D5] px-7 py-5 text-center shadow-sm">
+                            <p className="font-serif text-3xl text-[#302219]">
+                                {artworks.length}
+                            </p>
+
+                            <p className="mt-1 text-xs tracking-widest text-[#89643E]">
+                                {artworks.length === 1 ? 'ARTWORK SAVED' : 'ARTWORKS SAVED'}
+                            </p>
+                        </section>
+                    </header>
+
+                    {/* Artworks*/}
+                    <section aria-label="Saved artworks">
                         {artworks.length > 0 ? (
-                            <ul className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+                            <ul className="grid items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3">
                                 {artworks.map((artwork) => (
-                                    <li key={artwork.id} className="overflow-hidden border border-[#C39A5B] bg-[#FFFCF6]">
-                                        <figure>
+                                    <li
+                                        key={artwork.id}
+                                        className="group flex h-full flex-col overflow-hidden border border-[#A98A5B]/50 bg-[#302219] shadow-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D6B779] hover:shadow-2xl"
+                                    >
+                                        <figure className="relative overflow-hidden bg-[#211811]">
                                             <img
                                                 src={artwork.primaryImageSmall}
                                                 alt={artwork.title}
-                                                className="h-64 w-full object-cover"
+                                                loading="lazy"
+                                                className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-110"
                                             />
-                                            <figcaption className="p-6">
-                                                <p className="text-sm text-[#A65F4B]">{artwork.objectDate}</p>
 
-                                                <h2 className="mt-2 text-2xl font-serif text-[#542C35]">
-                                                    {artwork.title}
-                                                </h2>
+                                            <figcaption className="absolute bottom-0 left-0 bg-[#211811]/85 px-4 py-2 text-xs tracking-widest text-[#D6B779]">
+                                                FROM YOUR ARCHIVE
+                                            </figcaption>
+                                        </figure>
 
-                                                <p className="mt-1 text-[#655B50]">{artwork.artistDisplayName}</p>
+                                        <section className="flex flex-1 flex-col p-6">
 
-                                                <section className="mt-5 border-t border-[#D9C8A9] pt-4">
-                                                    <h3 className="font-serif text-lg">My Notes</h3>
-                                                    {editingId === artwork.id ? (
+                                            <p className="text-xs tracking-widest text-[#A98A5B]">
+                                                {artwork.objectDate || 'DATE UNAVAILABLE'}
+                                            </p>
+
+                                            <h3 className="mt-3 font-serif text-2xl leading-snug text-[#D6B779]">
+                                                {artwork.title}
+                                            </h3>
+
+                                            <p className="mt-3 text-sm text-[#E6D9C4]">
+                                                {artwork.artistDisplayName || 'Unknown Artist'}
+                                            </p>
+
+                                            {/* Personal Notes */}
+                                            <section className="mt-7 border-t border-[#A98A5B]/40 pt-5">
+                                                <p className="text-xs tracking-[0.25em] text-[#D6B779]">
+                                                    YOUR JOURNAL
+                                                </p>
+
+                                                <h4 className="mt-3 font-serif text-xl text-[#F2E8D5]">
+                                                    My Notes
+                                                </h4>
+
+                                                {editingId === artwork.id ? (
+                                                    <>
                                                         <textarea
                                                             value={noteDraft}
                                                             onChange={(e) => setNoteDraft(e.target.value)}
                                                             placeholder="Write your thoughts about this artwork..."
-                                                            className="mt-2 w-full border border-[#C39A5B] bg-[#F7F3EA] p-3 text-sm"
+                                                            maxLength={1000}
+                                                            className="mt-4 w-full resize-y border border-[#A98A5B] bg-[#E9DDC8] p-4 text-sm leading-7 text-[#302219] outline-none transition focus:border-[#D6B779] focus:ring-1 focus:ring-[#D6B779]"
                                                             rows={4}
                                                         />
-                                                    ) : (
-                                                        <p className="mt-2 text-sm leading-6 text-[#655B50]">
-                                                            {artwork.note || 'No notes yet.'}
+
+                                                        <p className="mt-2 text-right text-xs text-[#BDA98B]">
+                                                            {noteDraft.length}/1000 characters
                                                         </p>
-                                                    )}
-                                                </section>
+                                                    </>
+                                                ) : (
+                                                    <p className="mt-3 min-h-20 whitespace-pre-wrap border-l-2 border-[#A98A5B] bg-[#211811]/50 px-4 py-3 text-sm leading-7 text-[#D8C9B2]">
+                                                        {artwork.note || 'No notes yet. Preserve your thoughts about this artwork here.'}
+                                                    </p>
+                                                )}
+                                            </section>
 
-                                                <nav aria-label={`Actions for ${artwork.title}`} className="mt-6 flex gap-4">
-                                                    <Link
-                                                        href="/artwork-details"
-                                                        className="text-sm text-[#542C35] underline"
-                                                    >
-                                                        View Artwork
-                                                    </Link>
+                                            {/* Artwork Actions */}
+                                            <section className="mt-auto pt-6">
+                                                <a
+                                                    href={artwork.objectURL}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="mb-5 inline-block text-sm text-[#D6B779] transition-colors hover:text-[#F2E8D5] hover:underline"
+                                                >
+                                                    View Original Artwork ↗
+                                                </a>
 
+                                                <section className="flex flex-wrap gap-2 border-t border-[#A98A5B]/40 pt-5">
                                                     {editingId === artwork.id ? (
                                                         <>
                                                             <button
                                                                 type="button"
                                                                 onClick={() => {
-                                                                    router.put(`/my-collection/${artwork.id}`, {
-                                                                        note: noteDraft,
-                                                                    }, {
-                                                                        preserveScroll: true,
-                                                                        onSuccess: () => setEditingId(null),
-                                                                    });
+                                                                    router.put(
+                                                                        `/my-collection/${artwork.id}`,
+                                                                        { note: noteDraft },
+                                                                        {
+                                                                            preserveScroll: true,
+                                                                            onSuccess: () => setEditingId(null),
+                                                                        }
+                                                                    );
                                                                 }}
-                                                                className="text-sm text-[#542C35] underline"
+                                                                className="flex-1 bg-[#D6B779] px-4 py-3 text-xs tracking-widest text-[#211811] transition-all duration-300 hover:bg-[#F2E8D5] active:scale-95"
                                                             >
-                                                                Save Note
+                                                                SAVE NOTE
                                                             </button>
 
                                                             <button
                                                                 type="button"
-                                                                onClick={() => setEditingId(null)}
-                                                                className="text-sm text-[#A65F4B] underline"
+                                                                onClick={() => {
+                                                                    setEditingId(null);
+                                                                    setNoteDraft('');
+                                                                }}
+                                                                className="flex-1 border border-[#A98A5B] px-4 py-3 text-xs tracking-widest text-[#E9DDC8] transition-all duration-300 hover:bg-[#A98A5B]/20 active:scale-95"
                                                             >
-                                                                Cancel
+                                                                CANCEL
                                                             </button>
                                                         </>
                                                     ) : (
@@ -176,9 +269,9 @@ export default function MyCollection({ artworks }: Props) {
                                                                 setEditingId(artwork.id);
                                                                 setNoteDraft(artwork.note ?? '');
                                                             }}
-                                                            className="text-sm text-[#A65F4B] underline"
+                                                            className="flex-1 border border-[#D6B779] px-4 py-3 text-xs tracking-widest text-[#D6B779] transition-all duration-300 hover:bg-[#D6B779] hover:text-[#211811] active:scale-95"
                                                         >
-                                                            Edit Note
+                                                            EDIT NOTE
                                                         </button>
                                                     )}
 
@@ -191,41 +284,54 @@ export default function MyCollection({ artworks }: Props) {
                                                                 });
                                                             }
                                                         }}
-                                                        className="text-sm text-[#A65F4B] underline"
+                                                        className="border border-[#A65F4B] px-4 py-3 text-xs tracking-widest text-[#D8A18F] transition-all duration-300 hover:bg-[#A65F4B] hover:text-white active:scale-95"
                                                     >
-                                                        Remove
+                                                        REMOVE
                                                     </button>
-                                                </nav>
-                                            </figcaption>
-                                        </figure>
+                                                </section>
+                                            </section>
+                                        </section>
                                     </li>
                                 ))}
                             </ul>
                         ) : (
-                            <article className="border border-[#C39A5B] bg-[#FFFCF6] px-8 py-16 text-center">
-                                <h2 className="text-2xl font-serif text-[#542C35]">
-                                    Your collection is empty
-                                </h2>
+                            <article className="border border-[#A98A5B]/50 bg-[#302219] px-8 py-20 text-center shadow-md">
+                                <p className="text-xs tracking-[0.35em] text-[#D6B779]">
+                                    A NEW CHAPTER BEGINS
+                                </p>
 
-                                <p className="mt-3 text-[#655B50]">
-                                    Explore the gallery and save artworks that catch your interest.
+                                <h3 className="mt-5 font-serif text-3xl text-[#F2E8D5]">
+                                    Your Archive is Empty
+                                </h3>
+
+                                <p className="mx-auto mt-5 max-w-lg text-sm leading-8 text-[#D8C9B2]">
+                                    Every personal collection begins with a single
+                                    masterpiece. Visit our exhibition hall and
+                                    discover the artworks you would like to preserve.
                                 </p>
 
                                 <Link
                                     href="/explore"
-                                    className="mt-6 inline-block bg-[#542C35] px-6 py-3 text-[#FFFCF6]"
+                                    className="mt-8 inline-block border border-[#D6B779] bg-[#D6B779] px-8 py-4 text-xs tracking-widest text-[#211811] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F2E8D5] hover:shadow-lg"
                                 >
-                                    Explore Artworks
+                                    EXPLORE THE GALLERY →
                                 </Link>
                             </article>
                         )}
                     </section>
                 </section>
 
-                <footer className="border-t border-[#C39A5B] px-8 py-8 text-center">
-                    <p className="font-serif text-[#542C35]">Fragments of Time</p>
-                    <p className="mt-2 text-sm text-[#655B50]">
+                <footer className="border-t border-[#A98A5B]/30 bg-[#17110D] px-8 py-10 text-center text-[#BDA98B]">
+                    <p className="font-serif text-xl tracking-widest text-[#D6B779]">
+                        FRAGMENTS OF TIME
+                    </p>
+
+                    <p className="mt-3 text-sm">
                         Art is not just what we see, but how we see the world.
+                    </p>
+
+                    <p className="mt-5 text-xs tracking-widest text-[#89643E]">
+                        YOUR PERSONAL ARTISTIC ARCHIVE
                     </p>
                 </footer>
 

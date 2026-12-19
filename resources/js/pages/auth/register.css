@@ -27,8 +27,6 @@
     padding: 60px;
 }
 
-/* RIGHT FORM PANEL */
-
 .register-panel {
     display: flex;
     width: 100%;
@@ -43,8 +41,6 @@
     width: 100%;
     max-width: 850px;
 }
-
-/* FORM SPACING */
 
 .register-form {
     display: flex;
@@ -70,14 +66,10 @@
     min-height: 50px;
 }
 
-/* BUTTON */
-
 .register-button {
     width: 100%;
     min-height: 52px;
 }
-
-/* SMALLER SCREENS */
 
 @media (max-width: 1024px) {
     .register-page {
