@@ -255,7 +255,10 @@ This project uses third-party technologies and resources to support its developm
 GitHub: https://github.com/oblijandacrystal/IT_110_FINAL_PROJECT
 
 Course: IT 110 – Web Systems and Technologies
+
 Project: Fragments of Time
+
 Section: AQIJ1
+
 Academic Year: 2026
 
